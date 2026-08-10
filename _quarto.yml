@@ -10,7 +10,25 @@ website:
   site-url: "https://scikitrom.github.io/"
   
   page-footer:
-    left: "© 2025. All rights reserved."
+    background: "#500000"
+    foreground: "white"
+    # LEFT: Contact Info (Wrapped in div for tight spacing)
+    left: |
+      <div style="text-align: left; font-size: 1em; line-height: 1.4;">
+        <b>Developed By:</b><br>
+        <b>Suparno Bhattacharyya, Ali Syed, Jian Tao, Jean C. Ragusa</b><br>
+      </div>
+    # CENTER: Copyright (Will be centered by CSS)
+    center: |
+      <span style="font-weight: bold;">© 2025. All rights reserved.</span>
+    # RIGHT: Visitor Counter + Credit (Stacked and Right Aligned)
+    right: |
+      <div style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center;">
+        <a href="https://flagcounter.me/details/kzN">
+          <img src="https://flagcounter.me/kzN" alt="Flag Counter" style="border:0; height: 100px; margin-bottom: 1px;">
+        </a>
+      </div>
+     
     
   navbar:
     background: "#500000"   # Texas A&M maroon
