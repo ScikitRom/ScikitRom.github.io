@@ -1,1 +1,0 @@
-Sitemap: https://scikitrom.github.io/sitemap.xml
