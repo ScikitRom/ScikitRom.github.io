@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>rom.rom_utils – SCIKIT-ROM</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-9a25828ea2a45a54154548f52916ebff.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><div style="background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c46c;padding:8px 16px;font:15px/1.4 system-ui,sans-serif;text-align:center;position:relative;z-index:2000">You are reading the <b>v1.0.0-beta</b> documentation, the version described in the CAEE paper. <a href="https://scikitrom.github.io/">The current version is 2.0.0</a>.</div>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">SCIKIT-ROM</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/suparnob100/scikit-rom/tree/main"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://tamids.tamu.edu"> 
+<span class="menu-text"><img src="..\images/image_tamids.png" class="img-fluid" width="35"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html"><strong>Documentation</strong></a></li><li class="breadcrumb-item"><a href="../reference/rom.bilinear_form_rom.html">ROM</a></li><li class="breadcrumb-item"><a href="../reference/rom.rom_utils.html">rom.rom_utils</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Documentation</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Function reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Full-Order Model (FOM)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/fom.fem_utils.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fom.fem_utils</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Problem Classes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/problem_classes.masterclass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">problem_classes.masterclass</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/problem_classes.masterclass_parallel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">problem_classes.masterclass_parallel</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">ROM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.bilinear_form_rom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.bilinear_form_rom</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.deim.bilinear_form_hyperrom_deim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.deim.bilinear_form_hyperrom_deim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.deim.deim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.deim.deim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.deim.linear_form_hyperrom_deim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.deim.linear_form_hyperrom_deim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecm.bilinear_form_hyperrom_ecm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecm.bilinear_form_hyperrom_ecm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecm.empirical_cubature_method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecm.empirical_cubature_method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecm.helpers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecm.helpers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecm.linear_form_hyperrom_ecm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecm.linear_form_hyperrom_ecm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecm.train_ecm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecm.train_ecm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecsw.bilinear_form_hyperrom_ecsw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecsw.bilinear_form_hyperrom_ecsw</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecsw.custom_nnls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecsw.custom_nnls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecsw.hyperreduce.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecsw.hyperreduce</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.ecsw.linear_form_hyperrom_ecsw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.ecsw.linear_form_hyperrom_ecsw</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.bilinear_form_rom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.bilinear_form_rom</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.rom_error_est.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.rom_error_est</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.rom_error_est_t.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rom.rom_error_est_t</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/rom.rom_utils.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">rom.rom_utils</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Templates</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/templates.problem_template.bilinear_forms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">templates.problem_template.bilinear_forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/templates.problem_template.domain.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">templates.problem_template.domain</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/templates.problem_template.linear_forms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">templates.problem_template.linear_forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/templates.problem_template.params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">templates.problem_template.params</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/templates.problem_template.problem_def.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">templates.problem_template.problem_def</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/templates.problem_template.properties.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">templates.problem_template.properties</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Utils</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.data_io.save_h5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.data_io.save_h5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.dynamics.integrators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.dynamics.integrators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.reduced_basis.svd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.reduced_basis.svd</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.visualization.color_palette.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.visualization.color_palette</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.visualization.generate_vtk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.visualization.generate_vtk</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.visualization.generate_vtu.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.visualization.generate_vtu</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.visualization.plot_utils.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.visualization.plot_utils</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.visualization.vtuwriter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.visualization.vtuwriter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.hdf5_store.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.hdf5_store</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.imports.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.imports</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/utils.save_h5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">utils.save_h5</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">CLI</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cli</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>Examples</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P3_tutorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tutorial: 3D Static Linear Elasticity with Affine Reduced Order Model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P8_tutorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tutorial: Nonlinear Heat Conduction in a Two-Material 1-D Rod</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Computational Mechanics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.1 Nonlinear power-law (strain-hardening) bar under gravity and line load</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.2 Twisting of a Neo-Hookean Block</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.3 Heterogeneous linear elasticity in a two-material 3D block</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.4 Plane-stress plate with a circular hole in tension</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.5 Transient 3D beam vibration with affine material parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.6 Two-segment Timoshenko cantilever beam vibration eigen problem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Heat Transfer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.7 Linear heat conduction with non-affine parametric source on a star-shaped plate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.8 Nonlinear heat conduction in a two-material 1-D rod</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.9 Piecewise 1D heat conduction with parameterized conductivity and source</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.10 Piecewise 1D heat conduction with parameterized conductivity and source</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Neutronics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../P11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P.11 Three-material steady diffusion-reaction problem on a heterogeneous 2D domain</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#rom.rom_utils" id="toc-rom.rom_utils" class="nav-link active" data-scroll-target="#rom.rom_utils">rom.rom_utils</a>
+  <ul class="collapse">
+  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions">Functions</a>
+  <ul class="collapse">
+  <li><a href="#skrom.rom.rom_utils.collect_residuals" id="toc-skrom.rom.rom_utils.collect_residuals" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.collect_residuals">collect_residuals</a></li>
+  <li><a href="#skrom.rom.rom_utils.collect_residuals_ecm" id="toc-skrom.rom.rom_utils.collect_residuals_ecm" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.collect_residuals_ecm">collect_residuals_ecm</a></li>
+  <li><a href="#skrom.rom.rom_utils.collect_residuals_t" id="toc-skrom.rom.rom_utils.collect_residuals_t" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.collect_residuals_t">collect_residuals_t</a></li>
+  <li><a href="#skrom.rom.rom_utils.compute_nonlinear_snapshots" id="toc-skrom.rom.rom_utils.compute_nonlinear_snapshots" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.compute_nonlinear_snapshots">compute_nonlinear_snapshots</a></li>
+  <li><a href="#skrom.rom.rom_utils.generate_gaussian_samples" id="toc-skrom.rom.rom_utils.generate_gaussian_samples" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.generate_gaussian_samples">generate_gaussian_samples</a></li>
+  <li><a href="#skrom.rom.rom_utils.generate_lhs" id="toc-skrom.rom.rom_utils.generate_lhs" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.generate_lhs">generate_lhs</a></li>
+  <li><a href="#skrom.rom.rom_utils.generate_sobol" id="toc-skrom.rom.rom_utils.generate_sobol" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.generate_sobol">generate_sobol</a></li>
+  <li><a href="#skrom.rom.rom_utils.latin_hypercube_train_test_split" id="toc-skrom.rom.rom_utils.latin_hypercube_train_test_split" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.latin_hypercube_train_test_split">latin_hypercube_train_test_split</a></li>
+  <li><a href="#skrom.rom.rom_utils.load_rom_data" id="toc-skrom.rom.rom_utils.load_rom_data" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.load_rom_data">load_rom_data</a></li>
+  <li><a href="#skrom.rom.rom_utils.newton_hyper_rom_solver" id="toc-skrom.rom.rom_utils.newton_hyper_rom_solver" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.newton_hyper_rom_solver">newton_hyper_rom_solver</a></li>
+  <li><a href="#skrom.rom.rom_utils.newton_hyper_rom_solver2" id="toc-skrom.rom.rom_utils.newton_hyper_rom_solver2" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.newton_hyper_rom_solver2">newton_hyper_rom_solver2</a></li>
+  <li><a href="#skrom.rom.rom_utils.newton_solver_rom" id="toc-skrom.rom.rom_utils.newton_solver_rom" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.newton_solver_rom">newton_solver_rom</a></li>
+  <li><a href="#skrom.rom.rom_utils.reconstruct_solution" id="toc-skrom.rom.rom_utils.reconstruct_solution" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.reconstruct_solution">reconstruct_solution</a></li>
+  <li><a href="#skrom.rom.rom_utils.rom_data_gen" id="toc-skrom.rom.rom_utils.rom_data_gen" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.rom_data_gen">rom_data_gen</a></li>
+  <li><a href="#skrom.rom.rom_utils.select_elements_and_gauss_weights" id="toc-skrom.rom.rom_utils.select_elements_and_gauss_weights" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.select_elements_and_gauss_weights">select_elements_and_gauss_weights</a></li>
+  <li><a href="#skrom.rom.rom_utils.sobol_train_test_split" id="toc-skrom.rom.rom_utils.sobol_train_test_split" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.sobol_train_test_split">sobol_train_test_split</a></li>
+  <li><a href="#skrom.rom.rom_utils.solve_linear" id="toc-skrom.rom.rom_utils.solve_linear" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.solve_linear">solve_linear</a></li>
+  <li><a href="#skrom.rom.rom_utils.train_test_split" id="toc-skrom.rom.rom_utils.train_test_split" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.train_test_split">train_test_split</a></li>
+  <li><a href="#skrom.rom.rom_utils.update_basis" id="toc-skrom.rom.rom_utils.update_basis" class="nav-link" data-scroll-target="#skrom.rom.rom_utils.update_basis">update_basis</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html"><strong>Documentation</strong></a></li><li class="breadcrumb-item"><a href="../reference/rom.bilinear_form_rom.html">ROM</a></li><li class="breadcrumb-item"><a href="../reference/rom.rom_utils.html">rom.rom_utils</a></li></ol></nav></header>
+
+
+
+
+<section id="rom.rom_utils" class="level1">
+<h1>rom.rom_utils</h1>
+<p><strong>Purpose:</strong> Provides the core utility infrastructure for data-driven reduced-order modeling workflows in scikit-rom, covering parameter sampling, snapshot management, basis construction and enrichment, full-to-reduced-order transformations, nonlinear solving, residual collection for hyperreduction training, and simulation data persistence.</p>
+<p><strong>Summary:</strong> Consolidates eighteen utility functions spanning the complete ROM lifecycle: parameter space sampling (Latin hypercube, Sobol, Gaussian), train/test splitting, POD basis update via SVD deflation, full-field reconstruction, Newton solvers for reduced and hyperreduced systems, residual collection for ECSW/ECM/DEIM offline training, ECM Gauss-point weight dictionary construction, and standardized data saving and loading. These utilities are designed to interoperate with all assembler classes and hyperreduction modules in the <code>skrom</code> package.</p>
+<p><strong>Authors:</strong> Suparno Bhattacharyya, Ali Hamza Abidi Syed</p>
+<hr>
+<section id="functions" class="level2">
+<h2 class="anchored" data-anchor-id="functions">Functions</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.collect_residuals">collect_residuals</a></td>
+<td>Evaluate and collect residuals for each training snapshot for ECSW/DEIM hyperreduction training.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.collect_residuals_ecm">collect_residuals_ecm</a></td>
+<td>Collect per-element, per-Gauss-point residuals for ECM offline training.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.collect_residuals_t">collect_residuals_t</a></td>
+<td>Collect residuals across groups of snapshots with optional downsampling.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.compute_nonlinear_snapshots">compute_nonlinear_snapshots</a></td>
+<td>Apply a nonlinear function to each full-order solution and parameter pair and stack results.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.generate_gaussian_samples">generate_gaussian_samples</a></td>
+<td>Generate parameter samples from a centered, bounded multivariate normal distribution.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.generate_lhs">generate_lhs</a></td>
+<td>Generate Latin hypercube samples for efficient parameter space coverage.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.generate_sobol">generate_sobol</a></td>
+<td>Generate Sobol’ quasi-random samples for parameter studies and uncertainty quantification.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.latin_hypercube_train_test_split">latin_hypercube_train_test_split</a></td>
+<td>Split snapshot indices into train/test sets using ranked Latin hypercube ordering.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.load_rom_data">load_rom_data</a></td>
+<td>Load saved ROM simulation data from a standard folder.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.newton_hyper_rom_solver">newton_hyper_rom_solver</a></td>
+<td>Newton solver for nonlinear hyperreduced systems with user-supplied assembly function.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.newton_hyper_rom_solver2">newton_hyper_rom_solver2</a></td>
+<td>Advanced Newton solver for hyperreduced systems with configurable linear backend and damping.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.newton_solver_rom">newton_solver_rom</a></td>
+<td>General Newton solver for reduced-order systems with configurable linear backend.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.reconstruct_solution">reconstruct_solution</a></td>
+<td>Reconstruct the full-order field from ROM coordinates, adding back the mean if required.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.rom_data_gen">rom_data_gen</a></td>
+<td>Save ROM simulation results and metadata to a standardized folder structure.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.select_elements_and_gauss_weights">select_elements_and_gauss_weights</a></td>
+<td>Build an element-to-Gauss-weight dictionary from flat ECM/DEIM index-weight pairs.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.sobol_train_test_split">sobol_train_test_split</a></td>
+<td>Split snapshot indices into train/test sets using Sobol-based ordering.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.solve_linear">solve_linear</a></td>
+<td>Solve a linear system ( A = ) with configurable backend and method.</td>
+</tr>
+<tr class="even">
+<td><a href="#skrom.rom.rom_utils.train_test_split">train_test_split</a></td>
+<td>Generate boolean train/test masks for a snapshot index set.</td>
+</tr>
+<tr class="odd">
+<td><a href="#skrom.rom.rom_utils.update_basis">update_basis</a></td>
+<td>Enrich the current reduced basis with new POD modes via SVD deflation and QR orthonormalization.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<section id="skrom.rom.rom_utils.collect_residuals" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.collect_residuals">collect_residuals</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.collect_residuals(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    NLS_train_ms,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    NLS_train_mean,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    V_sel,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    reconstruct_solution,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    Residual,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    training_params,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    assemble_kwargs,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    extra_kwargs<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    hyper_basis<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Evaluates the residual of the full-order model for each training snapshot and stacks the results into a matrix for use in ECSW- or DEIM-type hyperreduction offline training. For each snapshot, the procedure projects the snapshot to reduced coordinates, reconstructs the full field, evaluates the model residual, and accumulates the result.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.collect_residuals_ecm" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.collect_residuals_ecm">collect_residuals_ecm</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.collect_residuals_ecm(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    NLS_train_ms,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    NLS_train_mean,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    V_sel,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    reconstruct_solution,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    Residual,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    training_params,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    assemble_kwargs,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    extra_kwargs<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    hyper_basis<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Computes and collects residuals at the element–Gauss-point level for ECM offline training. Returns a matrix with one block per snapshot, where each column corresponds to one (element, Gauss-point) pair in the linearized layout expected by <code>ECM</code> and <code>ECM_from_skrom</code>. This is the primary residual collection routine for the ECM training pipeline.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.collect_residuals_t" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.collect_residuals_t">collect_residuals_t</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.collect_residuals_t(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    NLS_train_ms,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    NLS_train_mean,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    V_sel,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    reconstruct_solution,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    Residual,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    training_params,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    assemble_kwargs,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    snapshot_downsampling<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    extra_kwargs<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    hyper_basis<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Extends <code>collect_residuals</code> to operate over groups of snapshots (e.g., collected in temporal segments or parameter windows), with optional downsampling via <code>snapshot_downsampling</code> to skip every (k)-th snapshot. Useful for time-dependent problems where the full snapshot set is too large for direct hyperreduction training.</p>
+<section id="parameters" class="level4">
+<h4 class="anchored" data-anchor-id="parameters">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>snapshot_downsampling</td>
+<td>int</td>
+<td>Stride for downsampling snapshots within each group; <code>1</code> retains all snapshots.</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.compute_nonlinear_snapshots" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.compute_nonlinear_snapshots">compute_nonlinear_snapshots</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.compute_nonlinear_snapshots(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    non_linear_func,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    fos_solutions,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    param_list,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Applies a user-supplied nonlinear function to each (full-order solution, parameter) pair in the training set and stacks the outputs into a snapshot matrix for subsequent POD or hyperreduction analysis. Useful for computing derived quantities (e.g., nonlinear stress, flux) from stored solution fields.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.generate_gaussian_samples" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.generate_gaussian_samples">generate_gaussian_samples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.generate_gaussian_samples(dimensions, bounds, num_points)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Generates random parameter samples from a multivariate normal distribution centered and scaled within the provided bounds. The mean is set to the midpoint of each dimension’s bounds and the standard deviation to <code>(upper − lower) / 5</code>. Note that samples are not clipped and may fall slightly outside the specified bounds.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.generate_lhs" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.generate_lhs">generate_lhs</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.generate_lhs(dimensions, num_points, bounds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Generates Latin hypercube samples for efficient, space-filling coverage of the parameter domain. Avoids clustering by ensuring each subdivision of each parameter dimension contains exactly one sample, making it well-suited for training set design in moderate-to-high-dimensional parameter spaces.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.generate_sobol" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.generate_sobol">generate_sobol</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.generate_sobol(dimensions, num_points, bounds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Generates Sobol’ quasi-random samples for parameter studies and uncertainty quantification. Sobol’ sequences provide superior uniformity compared to pseudo-random sampling, particularly in higher dimensions. <code>num_points</code> must be a power of two (e.g., 16, 32, 64).</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.latin_hypercube_train_test_split" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.latin_hypercube_train_test_split">latin_hypercube_train_test_split</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.latin_hypercube_train_test_split(N_snap, train_percentage<span class="op">=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Splits snapshot indices into training and test sets using Latin hypercube ranked ordering, producing boolean masks for both sets. The Latin hypercube ordering ensures that the selected training indices are uniformly distributed across the index range rather than clustered.</p>
+<section id="parameters-1" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-1">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N_snap</td>
+<td>int</td>
+<td>Total number of snapshots.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>train_percentage</td>
+<td>float</td>
+<td>Fraction of snapshots assigned to the training set.</td>
+<td><code>0.8</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.load_rom_data" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.load_rom_data">load_rom_data</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.load_rom_data(<span class="va">self</span>, rom_data_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Loads ROM simulation data from a standardized folder produced by <code>rom_data_gen</code>. If <code>self</code> is not <code>None</code>, loaded data is set as attributes on the calling object; otherwise the data dictionary is returned directly.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.newton_hyper_rom_solver" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.newton_hyper_rom_solver">newton_hyper_rom_solver</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.newton_hyper_rom_solver(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    assemble_func,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    u,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    tol<span class="op">=</span><span class="fl">0.03</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    maxit<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    param<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Solves a nonlinear hyperreduced system using Newton’s method. The user supplies an <code>assemble_func</code> that accepts the current reduced state and returns the pair <code>(system matrix, residual)</code>. Iterates until the residual norm falls below <code>tol</code> or <code>maxit</code> iterations are reached.</p>
+<section id="parameters-2" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-2">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>assemble_func</td>
+<td>callable</td>
+<td>Function returning <code>(K_r, f_r)</code> given the current reduced state.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>u</td>
+<td>ndarray</td>
+<td>Initial reduced state vector.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>tol</td>
+<td>float</td>
+<td>Convergence tolerance on the residual norm.</td>
+<td><code>0.03</code></td>
+</tr>
+<tr class="even">
+<td>maxit</td>
+<td>int</td>
+<td>Maximum number of Newton iterations.</td>
+<td><code>200</code></td>
+</tr>
+<tr class="odd">
+<td>param</td>
+<td>any or None</td>
+<td>Optional parameter value forwarded to <code>assemble_func</code>.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.newton_hyper_rom_solver2" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.newton_hyper_rom_solver2">newton_hyper_rom_solver2</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.newton_hyper_rom_solver2(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    J_rom_fn,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    rhs_rom_fn,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    u0,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>J_args,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    tol<span class="op">=</span><span class="fl">0.01</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    maxit<span class="op">=</span><span class="dv">50</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    damp_freq<span class="op">=</span><span class="dv">40</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    rhs_args<span class="op">=</span>(),</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    linear_backend<span class="op">=</span><span class="st">'numpy'</span>,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    linear_method<span class="op">=</span><span class="st">'cg'</span>,</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    linear_rtol<span class="op">=</span><span class="fl">1e-08</span>,</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    linear_atol<span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    linear_maxit<span class="op">=</span><span class="dv">500</span>,</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    petsc_pc<span class="op">=</span><span class="st">'ilu'</span>,</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    petsc_options<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    verbose<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> An advanced Newton solver for hyperreduced systems offering full configurability of the linear solve backend, iterative method, damping schedule, and convergence criteria. Separates the Jacobian and right-hand side assembly into distinct callable arguments <code>J_rom_fn</code> and <code>rhs_rom_fn</code> for maximum flexibility. Suitable for large or specialized hyperreduced systems requiring preconditioned iterative linear solvers.</p>
+<section id="key-parameters" class="level4">
+<h4 class="anchored" data-anchor-id="key-parameters">Key Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J_rom_fn</td>
+<td>callable</td>
+<td>Function returning the reduced Jacobian matrix.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>rhs_rom_fn</td>
+<td>callable</td>
+<td>Function returning the reduced right-hand side vector.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>u0</td>
+<td>ndarray</td>
+<td>Initial reduced state vector.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>tol</td>
+<td>float</td>
+<td>Newton convergence tolerance.</td>
+<td><code>0.01</code></td>
+</tr>
+<tr class="odd">
+<td>maxit</td>
+<td>int</td>
+<td>Maximum Newton iterations.</td>
+<td><code>50</code></td>
+</tr>
+<tr class="even">
+<td>alpha</td>
+<td>float</td>
+<td>Initial step size (damping factor).</td>
+<td><code>1.0</code></td>
+</tr>
+<tr class="odd">
+<td>damp_freq</td>
+<td>int</td>
+<td>Frequency (in iterations) at which damping is applied.</td>
+<td><code>40</code></td>
+</tr>
+<tr class="even">
+<td>linear_backend</td>
+<td>str</td>
+<td>Linear solver backend: <code>'numpy'</code> or <code>'petsc'</code>.</td>
+<td><code>'numpy'</code></td>
+</tr>
+<tr class="odd">
+<td>linear_method</td>
+<td>str</td>
+<td>Iterative method: <code>'cg'</code>, <code>'minres'</code>, or <code>'gmres'</code>.</td>
+<td><code>'cg'</code></td>
+</tr>
+<tr class="even">
+<td>petsc_pc</td>
+<td>str</td>
+<td>PETSc preconditioner type when using PETSc backend.</td>
+<td><code>'ilu'</code></td>
+</tr>
+<tr class="odd">
+<td>verbose</td>
+<td>bool</td>
+<td>If <code>True</code>, prints convergence information at each iteration.</td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.newton_solver_rom" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.newton_solver_rom">newton_solver_rom</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.newton_solver_rom(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    assemble_func,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    u0,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>args,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    tol<span class="op">=</span><span class="fl">0.01</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    maxit<span class="op">=</span><span class="dv">100</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    damp_freq<span class="op">=</span><span class="dv">40</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    linear_backend<span class="op">=</span><span class="st">'numpy'</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    linear_method<span class="op">=</span><span class="st">'cg'</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    linear_rtol<span class="op">=</span><span class="fl">1e-08</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    linear_atol<span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    linear_maxit<span class="op">=</span><span class="dv">500</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    petsc_pc<span class="op">=</span><span class="st">'jacobi'</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    petsc_options<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    verbose<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> General-purpose Newton solver for reduced-order systems, both linear and nonlinear. At each iteration, solves the linear system ( A = - ) using the configured backend and method, then updates the reduced state. Supports the same configurable linear backend, iterative method, and damping schedule as <code>newton_hyper_rom_solver2</code>.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.reconstruct_solution" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.reconstruct_solution">reconstruct_solution</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.reconstruct_solution(u_reduced, V_sel, mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Converts ROM coordinates (typically a low-dimensional vector of length ( r )) back to the full-order field by computing ( = V_{} _r + ), where ( ) is the mean snapshot. If <code>mean</code> is <code>None</code>, the mean term is omitted.</p>
+<section id="parameters-3" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-3">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>u_reduced</td>
+<td>ndarray</td>
+<td>Reduced coordinate vector of length ( r ).</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>V_sel</td>
+<td>ndarray, shape (N, r)</td>
+<td>Selected reduced basis columns.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>mean</td>
+<td>ndarray or None</td>
+<td>Mean snapshot vector; added back to the reconstructed field if provided.</td>
+<td><em>required</em></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.rom_data_gen" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.rom_data_gen">rom_data_gen</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.rom_data_gen(save_kw, problem_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Saves ROM simulation results—including full-order solution snapshots and associated metadata—to a standardized folder structure at <code>problem_path</code> for reproducibility and downstream analysis. Requires a <code>fos_solutions</code> key to be present in the <code>save_kw</code> dictionary.</p>
+<hr>
+</section>
+<section id="skrom.rom.rom_utils.select_elements_and_gauss_weights" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.select_elements_and_gauss_weights">select_elements_and_gauss_weights</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.select_elements_and_gauss_weights(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    n_gauss_points,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    element_indices,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    weights,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Constructs an element-to-Gauss-weight dictionary from flat ECM or DEIM index-weight pairs. The returned dictionary maps each active element index to an array of per-Gauss-point weights, with unselected Gauss points assigned a weight of <code>0.0</code>. Serves as a convenience wrapper when preparing ECM weights for downstream hyperreduced assembly.</p>
+<section id="returns" class="level4">
+<h4 class="anchored" data-anchor-id="returns">Returns</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>element_gauss_weights</td>
+<td>dict[int, list[float]]</td>
+<td>Mapping <code>{element_index: [weight_q0, weight_q1, ..., weight_qn]}</code> for all elements containing at least one selected Gauss point.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.sobol_train_test_split" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.sobol_train_test_split">sobol_train_test_split</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.sobol_train_test_split(N_snap, train_percentage<span class="op">=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Splits snapshot indices into training and test boolean masks using Sobol-based ordering. Analogous to <code>latin_hypercube_train_test_split</code> but uses Sobol’ sequence ranking for the index partitioning, providing an alternative space-filling split strategy.</p>
+<section id="parameters-4" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-4">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N_snap</td>
+<td>int</td>
+<td>Total number of snapshots.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>train_percentage</td>
+<td>float</td>
+<td>Fraction of snapshots assigned to the training set.</td>
+<td><code>0.8</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.solve_linear" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.solve_linear">solve_linear</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.solve_linear(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    A,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    b,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    backend<span class="op">=</span><span class="st">'numpy'</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    method<span class="op">=</span><span class="st">'cg'</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    rtol<span class="op">=</span><span class="fl">1e-08</span>,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    atol<span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    maxit<span class="op">=</span><span class="dv">500</span>,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    petsc_pc<span class="op">=</span><span class="st">'jacobi'</span>,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    petsc_options<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Solves the linear system ( A = ) with a configurable solver backend and iterative method. Method selection guidance:</p>
+<ul>
+<li><strong>CG</strong> (<code>'cg'</code>): For symmetric positive definite (SPD) matrices.</li>
+<li><strong>MINRES</strong> (<code>'minres'</code>): For general symmetric matrices.</li>
+<li><strong>GMRES</strong> (<code>'gmres'</code>): For non-symmetric or indefinite matrices.</li>
+</ul>
+<section id="parameters-5" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-5">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>array_like or sparse matrix</td>
+<td>System matrix.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>b</td>
+<td>ndarray</td>
+<td>Right-hand side vector.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>backend</td>
+<td>str</td>
+<td>Solver backend: <code>'numpy'</code> or <code>'petsc'</code>.</td>
+<td><code>'numpy'</code></td>
+</tr>
+<tr class="even">
+<td>method</td>
+<td>str</td>
+<td>Iterative method: <code>'cg'</code>, <code>'minres'</code>, or <code>'gmres'</code>.</td>
+<td><code>'cg'</code></td>
+</tr>
+<tr class="odd">
+<td>rtol</td>
+<td>float</td>
+<td>Relative convergence tolerance.</td>
+<td><code>1e-08</code></td>
+</tr>
+<tr class="even">
+<td>atol</td>
+<td>float</td>
+<td>Absolute convergence tolerance.</td>
+<td><code>0.0</code></td>
+</tr>
+<tr class="odd">
+<td>maxit</td>
+<td>int</td>
+<td>Maximum number of iterations.</td>
+<td><code>500</code></td>
+</tr>
+<tr class="even">
+<td>petsc_pc</td>
+<td>str</td>
+<td>PETSc preconditioner when using PETSc backend.</td>
+<td><code>'jacobi'</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.train_test_split" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.train_test_split">train_test_split</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.train_test_split(N_snap, N_sel<span class="op">=</span><span class="va">None</span>, train_percentage<span class="op">=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Generates boolean train and test masks for a snapshot index set using simple sequential ordering without space-filling ranking. Optionally restricts to the first <code>N_sel</code> snapshots before splitting, enabling subselection of a smaller working set.</p>
+<section id="parameters-6" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-6">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N_snap</td>
+<td>int</td>
+<td>Total number of snapshots.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>N_sel</td>
+<td>int or None</td>
+<td>If provided, restricts the index set to the first <code>N_sel</code> snapshots before splitting.</td>
+<td><code>None</code></td>
+</tr>
+<tr class="odd">
+<td>train_percentage</td>
+<td>float</td>
+<td>Fraction of selected snapshots assigned to the training set.</td>
+<td><code>0.8</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="skrom.rom.rom_utils.update_basis" class="level3">
+<h3 class="anchored" data-anchor-id="skrom.rom.rom_utils.update_basis">update_basis</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>rom.rom_utils.update_basis(V, W_mu, max_modes<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Purpose:</strong> Enriches the current reduced basis <code>V</code> by incorporating new information from the data matrix <code>W_mu</code>. The procedure deflates out existing basis directions from <code>W_mu</code>, performs SVD on the deflated residual to extract new modes, appends up to <code>max_modes</code> new directions to <code>V</code>, and re-orthonormalizes the augmented basis via QR decomposition to maintain orthonormality. This incremental enrichment strategy avoids full recomputation of the basis when new snapshots become available.</p>
+<section id="parameters-7" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-7">Parameters</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V</td>
+<td>ndarray, shape (N, r)</td>
+<td>Current orthonormal reduced basis.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="even">
+<td>W_mu</td>
+<td>ndarray, shape (N, k)</td>
+<td>New snapshot or residual data from which additional modes are extracted.</td>
+<td><em>required</em></td>
+</tr>
+<tr class="odd">
+<td>max_modes</td>
+<td>int</td>
+<td>Maximum number of new basis vectors to append from the SVD of the deflated residual.</td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/scikitrom\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2025. All rights reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

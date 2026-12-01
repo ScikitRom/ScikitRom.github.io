@@ -1,0 +1,23 @@
+[
+  {
+    "listing": "/tutorials/index.html",
+    "items": [
+      "/tutorials/ard-2d-gnat.html",
+      "/tutorials/axial-bar-nonlinear.html",
+      "/tutorials/beam-buckling-2d.html",
+      "/tutorials/beam-vibration-3d.html",
+      "/tutorials/burgers-1d-gnat.html",
+      "/tutorials/elasticity-3d-linear.html",
+      "/tutorials/elasticity-plate-hole.html",
+      "/tutorials/energy-closure.html",
+      "/tutorials/heat-1d-nonlinear.html",
+      "/tutorials/heat-1d-piecewise.html",
+      "/tutorials/heat-2d-transient.html",
+      "/tutorials/heat-star.html",
+      "/tutorials/hyperelasticity-3d.html",
+      "/tutorials/reaction-diffusion-3-material.html",
+      "/tutorials/timoshenko-eigenmodes.html",
+      "/tutorials/von-karman-beam.html"
+    ]
+  }
+]
